@@ -7,6 +7,11 @@ the transcript of a YouTube video.
 
 FastAPI backend, React frontend, one Docker image.
 
+**[Try the live demo](https://huggingface.co/spaces/YsK-dev/finance-sentiment)**: paste headlines and
+FinBERT labels them in your browser. The demo has only the sentiment model, not the live news. It
+uses a compressed copy of the model (about 110 MB, downloaded on the first run), so its results
+differ slightly from the table below.
+
 ![Dashboard showing the label of each recent Apple headline](docs/screenshot.png)
 
 ## How well the sentiment model works
