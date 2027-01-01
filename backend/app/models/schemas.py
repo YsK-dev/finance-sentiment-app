@@ -1,8 +1,15 @@
 from datetime import datetime
 from enum import Enum
-from typing import Dict, List, Optional
+from typing import Annotated, Dict, List, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, StringConstraints
+
+# Limits for a public server: one request cannot hold the model for long, and a symbol goes
+# into news-feed addresses, so only ticker characters are allowed (BRK-B, ^GSPC, EURUSD=X).
+MAX_TEXT = 5_000
+MAX_BATCH = 32
+Symbol = Annotated[str, StringConstraints(to_upper=True, pattern=r"^[A-Za-z0-9.^=-]{1,15}$")]
+Text = Annotated[str, StringConstraints(min_length=1, max_length=MAX_TEXT)]
 
 
 class SentimentLabel(str, Enum):
@@ -12,7 +19,7 @@ class SentimentLabel(str, Enum):
 
 
 class SentimentRequest(BaseModel):
-    text: str = Field(..., min_length=1, description="Text to analyze")
+    text: Text = Field(..., description="Text to analyze")
 
 
 class SentimentResponse(BaseModel):
@@ -24,8 +31,8 @@ class SentimentResponse(BaseModel):
 
 
 class YouTubeTranscriptRequest(BaseModel):
-    video_id: str = Field(..., description="YouTube video ID")
-    language: str = Field(default="en", description="Transcript language code")
+    video_id: str = Field(..., pattern=r"^[A-Za-z0-9_-]{11}$", description="YouTube video ID")
+    language: str = Field(default="en", max_length=10, description="Transcript language code")
 
 
 class ScoredArticle(BaseModel):

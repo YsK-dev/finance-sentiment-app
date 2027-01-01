@@ -1,7 +1,7 @@
 from typing import List
 
 from fastapi import APIRouter, Body, HTTPException
-from app.models.schemas import SentimentRequest, SentimentResponse, YouTubeTranscriptRequest
+from app.models.schemas import MAX_BATCH, SentimentRequest, SentimentResponse, Text, YouTubeTranscriptRequest
 from app.services.data_collector import data_collector
 from app.services.sentiment_analyzer import sentiment_analyzer
 
@@ -51,7 +51,7 @@ async def get_youtube_sentiment(request: YouTubeTranscriptRequest):
         )
 
 @router.post("/batch")
-async def analyze_batch_sentiment(texts: List[str] = Body(...)):
+async def analyze_batch_sentiment(texts: List[Text] = Body(..., max_length=MAX_BATCH)):
     """Analyze sentiment for multiple texts"""
     try:
         results = await sentiment_analyzer.analyze_batch(texts)

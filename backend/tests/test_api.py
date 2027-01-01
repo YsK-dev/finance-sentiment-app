@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.main import add_frontend, app
-from app.services.analysis_engine import data_collector
+from app.services.analysis_engine import analysis_engine, data_collector
 from app.services.sentiment_analyzer import sentiment_analyzer
 
 client = TestClient(app)
@@ -13,6 +13,7 @@ client = TestClient(app)
 def keyword_model(monkeypatch):
     # The word list keeps these tests fast and offline; FinBERT is covered by the slow test.
     monkeypatch.setattr(sentiment_analyzer, "model", "keywords")
+    analysis_engine._cache.clear()
 
 
 def fake_sources(monkeypatch, news, posts=()):
@@ -87,3 +88,32 @@ def test_frontend_files_and_page_routes(tmp_path):
     assert c.head("/").status_code == 200
     assert c.get("/api/unknown").status_code == 404
     assert c.get("/%2e%2e/secret.txt").text == "<div id=\"root\"></div>"  # never serves files outside dist
+
+
+def test_second_request_for_a_symbol_uses_the_saved_result(monkeypatch):
+    fake_sources(monkeypatch, news=[article("Profits rise")])
+    first = client.get("/api/analysis/symbol/test").json()
+    fake_sources(monkeypatch, news=[article("Shares fall")])
+    assert client.get("/api/analysis/symbol/TEST").json() == first
+    monkeypatch.setattr("app.services.analysis_engine.CACHE_SECONDS", 0)
+    assert client.get("/api/analysis/symbol/test").json()["overall_sentiment"] == "negative"
+
+
+@pytest.mark.parametrize("symbol", ["A&region=TR", "A B", "A" * 16, "%C4%B0"])
+def test_symbol_allows_only_ticker_characters(monkeypatch, symbol):
+    fake_sources(monkeypatch, news=[article("Profits rise")])
+    for path in ("analysis/symbol", "data/news", "data/feeds"):
+        assert client.get(f"/api/{path}/{symbol}").status_code == 422
+
+
+@pytest.mark.parametrize("symbol", ["brk-b", "^GSPC", "EURUSD=X", "THYAO.IS"])
+def test_special_tickers_still_work(monkeypatch, symbol):
+    fake_sources(monkeypatch, news=[article("Profits rise")])
+    assert client.get(f"/api/analysis/symbol/{symbol}").json()["symbol"] == symbol.upper()
+
+
+def test_long_input_is_refused():
+    assert client.post("/api/sentiment/analyze", json={"text": "a" * 5001}).status_code == 422
+    assert client.post("/api/sentiment/batch", json=["rise"] * 33).status_code == 422
+    assert client.post("/api/sentiment/batch", json=["a" * 5001]).status_code == 422
+    assert client.post("/api/sentiment/youtube/transcript", json={"video_id": "../x"}).status_code == 422
