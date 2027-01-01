@@ -6,6 +6,7 @@ HOLD (neutral) or SELL (negative); the rule has not been tested against prices.
 """
 
 import re
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from typing import Any, Dict, List
@@ -17,6 +18,10 @@ from app.services.sentiment_analyzer import sentiment_analyzer
 RULE = {SentimentLabel.POSITIVE: "BUY", SentimentLabel.NEUTRAL: "HOLD", SentimentLabel.NEGATIVE: "SELL"}
 # On a tie, prefer the more cautious label.
 TIE_ORDER = [SentimentLabel.NEUTRAL, SentimentLabel.NEGATIVE, SentimentLabel.POSITIVE]
+
+
+CACHE_SECONDS = 600  # repeat visits do not ask the news sites again
+CACHE_SIZE = 200
 
 
 class NoNewsFound(Exception):
@@ -51,7 +56,21 @@ def unique_articles(articles: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
 
 
 class AnalysisEngine:
+    def __init__(self):
+        self._cache: Dict[str, tuple[float, AnalysisResult]] = {}
+
     async def analyze_symbol(self, symbol: str) -> AnalysisResult:
+        saved = self._cache.get(symbol)
+        if saved and time.monotonic() - saved[0] < CACHE_SECONDS:
+            return saved[1]
+        result = await self._analyze(symbol)
+        self._cache.pop(symbol, None)
+        if len(self._cache) >= CACHE_SIZE:
+            self._cache.pop(next(iter(self._cache)))  # the oldest result
+        self._cache[symbol] = (time.monotonic(), result)
+        return result
+
+    async def _analyze(self, symbol: str) -> AnalysisResult:
         articles = unique_articles(await data_collector.get_news_articles(symbol)
                                    + await data_collector.get_feed_posts(symbol))
         if not articles:

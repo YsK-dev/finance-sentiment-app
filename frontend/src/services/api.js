@@ -17,6 +17,8 @@ api.interceptors.response.use(
     error => {
         if (error.response?.data?.detail && typeof error.response.data.detail === 'string') {
             error.message = error.response.data.detail;
+        } else if (error.response?.status === 422) {
+            error.message = 'Please check what you typed. A stock symbol looks like AAPL or BRK-B.';
         } else if (error.code === 'ERR_BLOCKED_BY_CLIENT') {
             console.error('Request blocked by browser extension (ad blocker). Please disable it for localhost.');
             error.message = 'Request blocked by browser extension. Please disable ad blocker for localhost.';

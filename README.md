@@ -124,6 +124,9 @@ Interactive documentation is at `/docs` once the app is running.
 | `POST /api/sentiment/batch` | Sentiment of a JSON list of texts |
 | `POST /api/sentiment/youtube/transcript` | Sentiment of a video transcript: `{"video_id": "..."}` |
 
+Limits: 5,000 characters per text, 32 texts per list, and only ticker characters in a symbol. The
+result for a symbol is kept for 10 minutes.
+
 The score next to each label is the model's own score. It is not a calibrated probability.
 
 ## Tests
@@ -156,5 +159,5 @@ Dockerfile                        builds the frontend, then the Python image
 
 ## Licence
 
-The code is released under the MIT License. The FinBERT model is licensed CC BY-NC-SA 4.0
+The code is released under the [MIT License](LICENSE). The FinBERT model is licensed CC BY-NC-SA 4.0
 according to its model card, which does not allow commercial use.
