@@ -1,0 +1,329 @@
+# Exact versions of requirements.lock plus the test tools, for CI. To renew it, in backend/:
+#   uv pip compile requirements-dev.txt -c requirements.lock --torch-backend cpu \
+#     --python-version 3.12 --python-platform x86_64-manylinux_2_28 --no-header -o requirements-dev.lock
+aiohappyeyeballs==2.7.1
+    # via
+    #   -c requirements.lock
+    #   aiohttp
+aiohttp==3.14.5
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+aiosignal==1.4.0
+    # via
+    #   -c requirements.lock
+    #   aiohttp
+annotated-doc==0.0.7
+    # via
+    #   -c requirements.lock
+    #   fastapi
+    #   typer
+annotated-types==0.9.0
+    # via
+    #   -c requirements.lock
+    #   pydantic
+anyio==4.17.0
+    # via
+    #   -c requirements.lock
+    #   fastapi
+    #   httpx
+    #   httpx2
+    #   starlette
+    #   watchfiles
+attrs==26.2.0
+    # via
+    #   -c requirements.lock
+    #   aiohttp
+beautifulsoup4==4.15.0
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+certifi==2026.11.20
+    # via
+    #   -c requirements.lock
+    #   httpcore
+    #   httpx
+    #   requests
+charset-normalizer==3.5.3
+    # via
+    #   -c requirements.lock
+    #   requests
+click==8.5.1
+    # via
+    #   -c requirements.lock
+    #   huggingface-hub
+    #   uvicorn
+defusedxml==0.7.1
+    # via
+    #   -c requirements.lock
+    #   youtube-transcript-api
+fastapi==0.170.9
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+feedparser==6.0.14
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+feedparser-sgmllib==2.2.0
+    # via
+    #   -c requirements.lock
+    #   feedparser
+filelock==4.7.0
+    # via
+    #   -c requirements.lock
+    #   huggingface-hub
+    #   torch
+frozenlist==1.8.0
+    # via
+    #   -c requirements.lock
+    #   aiohttp
+    #   aiosignal
+fsspec==2026.9.0
+    # via
+    #   -c requirements.lock
+    #   huggingface-hub
+    #   torch
+h11==0.16.0
+    # via
+    #   -c requirements.lock
+    #   httpcore
+    #   httpcore2
+    #   uvicorn
+hf-xet==1.8.2
+    # via
+    #   -c requirements.lock
+    #   huggingface-hub
+httpcore==1.0.9
+    # via httpx
+httpcore2==2.18.4
+    # via
+    #   -c requirements.lock
+    #   httpx2
+httptools==0.9.0
+    # via
+    #   -c requirements.lock
+    #   uvicorn
+httpx==0.29.0
+    # via -r requirements-dev.txt
+httpx2==2.18.4
+    # via
+    #   -c requirements.lock
+    #   huggingface-hub
+huggingface-hub==2.9.0
+    # via
+    #   -c requirements.lock
+    #   kernels
+    #   tokenizers
+    #   transformers
+idna==3.22
+    # via
+    #   -c requirements.lock
+    #   anyio
+    #   httpx
+    #   httpx2
+    #   requests
+    #   yarl
+iniconfig==2.3.1
+    # via pytest
+jinja2==3.1.6
+    # via
+    #   -c requirements.lock
+    #   torch
+kernels==0.19.3
+    # via
+    #   -c requirements.lock
+    #   transformers
+markdown-it-py==4.4.0
+    # via
+    #   -c requirements.lock
+    #   rich
+markupsafe==3.0.4
+    # via
+    #   -c requirements.lock
+    #   jinja2
+mdurl==0.1.2
+    # via
+    #   -c requirements.lock
+    #   markdown-it-py
+mpmath==1.3.0
+    # via
+    #   -c requirements.lock
+    #   sympy
+multidict==7.3.0
+    # via
+    #   -c requirements.lock
+    #   aiohttp
+    #   yarl
+networkx==3.7
+    # via
+    #   -c requirements.lock
+    #   torch
+numpy==2.6.0
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+    #   transformers
+opentelemetry-api==1.46.2
+    # via
+    #   -c requirements.lock
+    #   fastapi
+packaging==26.4
+    # via
+    #   -c requirements.lock
+    #   huggingface-hub
+    #   kernels
+    #   pytest
+    #   transformers
+pluggy==1.7.0
+    # via pytest
+propcache==0.5.4
+    # via
+    #   -c requirements.lock
+    #   aiohttp
+    #   yarl
+pydantic==2.14.4
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+    #   fastapi
+    #   typer
+pydantic-core==2.50.5
+    # via
+    #   -c requirements.lock
+    #   pydantic
+pygments==2.21.1
+    # via
+    #   -c requirements.lock
+    #   pytest
+    #   rich
+pytest==9.2.0
+    # via -r requirements-dev.txt
+python-dotenv==1.2.5
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+    #   uvicorn
+pyyaml==6.0.5
+    # via
+    #   -c requirements.lock
+    #   huggingface-hub
+    #   kernels
+    #   transformers
+    #   uvicorn
+regex==2027.1.1
+    # via
+    #   -c requirements.lock
+    #   transformers
+requests==2.34.2
+    # via
+    #   -c requirements.lock
+    #   youtube-transcript-api
+rich==15.0.0
+    # via
+    #   -c requirements.lock
+    #   typer
+safetensors==0.8.0
+    # via
+    #   -c requirements.lock
+    #   transformers
+setuptools==84.2.1
+    # via
+    #   -c requirements.lock
+    #   torch
+shellingham==1.5.4
+    # via
+    #   -c requirements.lock
+    #   typer
+soupsieve==4.1.6
+    # via
+    #   -c requirements.lock
+    #   beautifulsoup4
+starlette==1.11.2
+    # via
+    #   -c requirements.lock
+    #   fastapi
+sympy==1.14.0
+    # via
+    #   -c requirements.lock
+    #   torch
+tokenizers==0.23.3
+    # via
+    #   -c requirements.lock
+    #   transformers
+tomlkit==0.15.3
+    # via
+    #   -c requirements.lock
+    #   kernels
+torch==2.16.0+cpu
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+tqdm==4.70.2
+    # via
+    #   -c requirements.lock
+    #   huggingface-hub
+    #   transformers
+transformers==5.27.1
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+truststore==0.10.5
+    # via
+    #   -c requirements.lock
+    #   httpcore2
+    #   httpx2
+typer==0.35.0
+    # via
+    #   -c requirements.lock
+    #   transformers
+typing-extensions==4.16.0
+    # via
+    #   -c requirements.lock
+    #   aiohttp
+    #   aiosignal
+    #   anyio
+    #   beautifulsoup4
+    #   fastapi
+    #   httpx2
+    #   huggingface-hub
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   starlette
+    #   torch
+    #   typer
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   -c requirements.lock
+    #   fastapi
+    #   pydantic
+urllib3==2.8.1
+    # via
+    #   -c requirements.lock
+    #   requests
+uvicorn==0.58.0
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt
+uvloop==0.24.0
+    # via
+    #   -c requirements.lock
+    #   uvicorn
+watchfiles==1.3.0
+    # via
+    #   -c requirements.lock
+    #   uvicorn
+websockets==17.4
+    # via
+    #   -c requirements.lock
+    #   uvicorn
+yarl==1.25.1
+    # via
+    #   -c requirements.lock
+    #   aiohttp
+youtube-transcript-api==1.2.6
+    # via
+    #   -c requirements.lock
+    #   -r requirements.txt

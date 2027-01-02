@@ -10,8 +10,11 @@ RUN npm run build
 FROM python:3.12-slim
 RUN useradd --create-home --uid 1000 app
 WORKDIR /home/app/backend
-COPY backend/requirements.txt .
-RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
+COPY backend/requirements.lock .
+# --no-deps and pip check: a package missing from the lock fails the build instead of being
+# installed at whatever version is newest.
+RUN pip install --no-cache-dir --no-deps --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.lock \
+ && pip check
 USER app
 # Download FinBERT at build time (same revision as sentiment_analyzer.py), then run offline,
 # so the first request does not wait and the app never writes to the cache at run time.

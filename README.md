@@ -54,6 +54,20 @@ Reproduce: `pip install -r backend/requirements.txt -r evaluation/requirements.t
 
 ## How a stock gets its result
 
+```mermaid
+flowchart LR
+    UI[React page] -->|symbol| API[FastAPI]
+    API --> C{Result from the<br/>last 10 minutes?}
+    C -->|yes| UI
+    C -->|no| N[Collect headlines:<br/>Yahoo Finance, Google News,<br/>NewsAPI and Finnhub with API keys,<br/>market feeds]
+    N -->|no articles| E[404: no recent news]
+    N --> D[Remove repeats]
+    D --> F[FinBERT labels<br/>each headline]
+    F --> A[Most common label,<br/>counts per label]
+    A --> R[Rule: BUY / HOLD / SELL]
+    R --> UI
+```
+
 1. **Collect.** Five recent articles each from Yahoo Finance and Google News. Five more each from
    NewsAPI and Finnhub when their API keys are set.
 2. **Add market feeds.** Posts from Investing.com, MarketWatch and Seeking Alpha are added when they
@@ -92,7 +106,9 @@ docker compose up --build
 ```
 
 The image downloads FinBERT (438 MB) while it builds and then runs offline, so the first request
-does not wait for a download.
+does not wait for a download. It installs the exact versions in `backend/requirements.lock`, and
+CI runs the tests against the same versions. That file is for Linux only. Local installs use the
+version ranges in `backend/requirements.txt`, so they can get newer versions than the image.
 
 **Local development:**
 
